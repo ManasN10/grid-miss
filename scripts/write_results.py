@@ -12,7 +12,8 @@ GATE = """
 with last as (select max(hour_utc) as t from core.fct_forecast_hour),
 c as (
     select operator_id,
-           count(case when demand_mw is not null and forecast_mw is not null then 1 end) / 8760.0 as share
+           count(case when demand_mw is not null and forecast_mw is not null then 1 end)
+               / 8760.0 as share
     from core.fct_forecast_hour, last where hour_utc > t - interval 365 day group by 1)
 select count(*) filter (share >= 0.9) from c
 """

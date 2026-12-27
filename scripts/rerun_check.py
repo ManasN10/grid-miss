@@ -47,6 +47,7 @@ def run(date: str) -> None:
 
 
 failed = False
+results = []
 for date in sys.argv[1:]:
     run(date)
     before = totals()
@@ -57,6 +58,10 @@ for date in sys.argv[1:]:
         if after[t][c] != v
     }  # fmt: skip
     n = sum(len(c) for c in before.values())
-    print(json.dumps({"date": date, "totals_compared": n, "changed": diff}))
+    results.append({"date": date, "totals_compared": n, "changed": diff})
+    print(json.dumps(results[-1]))
     failed |= bool(diff)
+folder = config.ROOT / "docs" / "results"
+folder.mkdir(parents=True, exist_ok=True)
+(folder / "rerun.json").write_text(json.dumps(results, indent=1) + "\n")
 sys.exit(failed)
