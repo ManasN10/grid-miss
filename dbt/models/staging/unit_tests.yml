@@ -1,0 +1,15 @@
+version: 2
+unit_tests:
+  - name: latest_version_wins
+    model: stg_eia__demand
+    given:
+      - input: source('raw', 'raw_eia')
+        rows:
+          - {respondent: AAA, period_utc: "2026-01-01 05:00:00", type: D, value_mw: 10, loaded_at: "2026-01-02 00:00:00"}
+          - {respondent: AAA, period_utc: "2026-01-01 05:00:00", type: D, value_mw: 12, loaded_at: "2026-01-05 00:00:00"}
+          - {respondent: AAA, period_utc: "2026-01-01 05:00:00", type: DF, value_mw: 99, loaded_at: "2026-01-06 00:00:00"}
+          - {respondent: BBB, period_utc: "2026-01-01 05:00:00", type: D, value_mw: 7, loaded_at: "2026-01-02 00:00:00"}
+    expect:
+      rows:
+        - {respondent: AAA, demand_mw: 12}
+        - {respondent: BBB, demand_mw: 7}

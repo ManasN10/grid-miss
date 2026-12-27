@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: operator_scorecard
+    columns:
+      - name: operator_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_operator'), field: operator_id}}
+      - name: skill_vs_naive
+        data_tests:
+          - not_null
+          - in_range: {arguments: {low: -1000, high: 1}}
+  - name: reconciliation
+    columns:
+      - name: date_utc
+        data_tests: [not_null]

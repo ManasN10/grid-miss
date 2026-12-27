@@ -80,7 +80,9 @@ flagged as (
 scored as (
     select
         f.*,
-        case when n.flag_reason is null then n.demand_mw end as naive_mw
+        -- A bad forecast a week ago does not spoil that hour's demand.
+        case when coalesce(n.flag_reason, 'forecast_not_positive') = 'forecast_not_positive'
+             then n.demand_mw end as naive_mw
     from flagged f
     left join flagged n
         on n.operator_id = f.operator_id and n.hour_utc = f.hour_utc - interval '7 days'

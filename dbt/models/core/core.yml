@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: dim_operator
+    columns:
+      - name: operator_id
+        data_tests: [unique, not_null]
+      - name: is_ranked
+        data_tests: [not_null]
+  - name: dim_hour
+    columns:
+      - name: hour_utc
+        data_tests: [unique, not_null]
+      - name: hour_of_week
+        data_tests:
+          - not_null
+          - in_range: {arguments: {low: 0, high: 167}}
+  - name: fct_forecast_hour
+    description: >
+      One row per operator and hour-ending UTC. Flagged hours stay here and out
+      of the scores. error_mw is forecast minus demand.
+    columns:
+      - name: operator_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_operator'), field: operator_id}}
+      - name: hour_utc
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_hour'), field: hour_utc}}
+      - name: temp_f
+        data_tests:
+          - in_range: {arguments: {low: -70, high: 135}}
+      - name: flag_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [gap_over_3h, demand_not_positive, demand_jump, forecast_equals_demand_24h, forecast_not_positive]

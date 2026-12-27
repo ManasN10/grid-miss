@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import config, eia, ghcnh, load, publish
+from . import config, eia, ghcnh, load, publish, weather_model
 
 
 def day(text: str) -> dt.date:
@@ -59,6 +59,7 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("dbt")
     s.add_argument("args", nargs=argparse.REMAINDER)
     sub.add_parser("publish")
+    sub.add_parser("weather-model")
     a = p.parse_args(argv)
 
     if a.cmd == "extract":
@@ -76,6 +77,8 @@ def main(argv: list[str] | None = None) -> None:
         dbt(*a.args)
     elif a.cmd == "publish":
         publish.publish()
+    elif a.cmd == "weather-model":
+        weather_model.run()
     elif a.cmd == "refresh":
         start, end = bounds(a)
         eia.extract(start, end)

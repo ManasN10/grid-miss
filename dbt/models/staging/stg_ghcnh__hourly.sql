@@ -12,6 +12,9 @@ select
     count(*) as n_obs,
     max(loaded_at) as loaded_at
 from latest
-where quality_code is null
-   or quality_code in ('0', '1', '4', '5', '9', 'A', 'U', 'P', 'I', 'M', 'R')
+where (quality_code is null
+       or quality_code in ('0', '1', '4', '5', '9', 'A', 'U', 'P', 'I', 'M', 'R'))
+  -- Some values marked as passed are impossible, such as 360C. These bounds are
+  -- the lowest and highest temperatures ever recorded in the Lower 48.
+  and temp_c between -57 and 57
 group by 1, 2

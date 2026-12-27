@@ -1,0 +1,19 @@
+version: 2
+seeds:
+  - name: operators
+    columns:
+      - name: operator_id
+        data_tests: [unique, not_null]
+  - name: excluded_operators
+    columns:
+      - name: operator_id
+        data_tests:
+          - unique
+          - relationships: {arguments: {to: ref('operators'), field: operator_id}}
+      - name: reason
+        data_tests: [not_null]
+  - name: ba_station_map
+    columns:
+      - name: operator_id
+        data_tests:
+          - relationships: {arguments: {to: ref('operators'), field: operator_id}}
