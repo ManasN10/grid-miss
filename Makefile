@@ -44,8 +44,9 @@ airflow-down:
 	$(COMPOSE) down
 
 backfill: airflow-up ## One Airflow run from START to today
-	$(COMPOSE) exec -T scheduler airflow dags unpause eia_daily
+	$(COMPOSE) exec -T scheduler airflow dags reserialize
 	$(COMPOSE) exec -T scheduler airflow dags trigger eia_daily --conf '{"start": "$(START)"}'
+	$(COMPOSE) exec -T scheduler airflow dags unpause eia_daily
 
 rerun-check: ## Load DATE again and compare row counts and column sums
 	$(PY) scripts/rerun_check.py $(DATE)

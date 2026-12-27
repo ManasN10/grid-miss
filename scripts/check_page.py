@@ -12,7 +12,7 @@ for key in ("generated_at", "window", "rows", "excluded"):
 assert board["rows"], "nobody is ranked"
 skills = [r["skill_vs_naive"] for r in board["rows"]]
 assert skills == sorted(skills, reverse=True), "rows are not in rank order"
-assert [r["rank"] for r in board["rows"]][0] == 1
+assert board["rows"][0]["rank"] == 1
 for r in board["rows"]:
     assert r["skill_lo"] <= r["skill_vs_naive"] <= r["skill_hi"], r["operator_id"]
 assert all(e["reason"] for e in board["excluded"]), "an exclusion has no reason"

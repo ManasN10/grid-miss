@@ -65,6 +65,8 @@ def eia_daily():
     publish = BashOperator(task_id="publish", bash_command=f"{RUN} publish")
 
     extract >> load >> load_weather
+    # The year reaches these commands as text, which Airflow does not count as a dependency.
+    year >> [weather, load_weather]
     weather >> load_weather >> build >> publish
 
 

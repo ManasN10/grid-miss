@@ -79,13 +79,12 @@ def run() -> dict[str, Any]:
     with duckdb.connect(str(config.duckdb_path()), read_only=True) as con:
         df = con.execute(SAMPLE).df()
     capped = df.assign(ape=df["ape"].clip(upper=100))
+    recent = pd.to_datetime(capped["date_local"]) >= pd.Timestamp(2023, 1, 1)
     specs = {
         "main": fit(df, "ape"),
         "ape_capped_at_100": fit(capped, "ape"),
         "error_over_median_demand": fit(df, "scaled_error"),
-        "since_2023": fit(
-            capped[pd.to_datetime(capped["date_local"]) >= pd.Timestamp(2023, 1, 1)], "ape"
-        ),
+        "since_2023": fit(capped[recent], "ape"),
     }
     body = {
         "unit": "percentage points of absolute percentage error per degree F",
