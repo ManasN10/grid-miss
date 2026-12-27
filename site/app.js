@@ -45,7 +45,7 @@ function board(rows) {
   const blue = css("--series");
   const label = (r) => (narrow ? r.operator_id : `${short(r.name)} (${r.operator_id})`);
   const left = narrow ? 50 : 300;
-  const low = Math.min(-0.25, Math.floor(4 * Math.min(...rows.map((r) => Math.max(r.skill_lo, -2)))) / 4);
+  const low = Math.min(-0.25, Math.floor(4 * Math.min(...rows.map((r) => Math.max(r.skill_lo, -5)))) / 4);
   box.replaceChildren(
     Plot.plot({
       ...plotOptions(width),
