@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: raw_eia
+        description: Append-only EIA values. A revised value is a new row.
+      - name: raw_ghcnh
+        description: Append-only NOAA GHCNh temperature observations.
+      - name: bootstrap_draws
+        description: Fixed uniform random numbers for the week bootstrap.

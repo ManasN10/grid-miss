@@ -1,0 +1,35 @@
+[project]
+name = "gridmiss"
+version = "1.0.0"
+description = "Scores U.S. grid operators' day-ahead electricity demand forecasts"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "dbt-core~=1.12.8",
+    "dbt-duckdb~=1.12.0",
+    "duckdb~=2.0.1",
+    "httpx~=0.29.0",
+    "pandas>=2.3",
+    "pyarrow>=20",
+    "statsmodels~=0.15.0",
+]
+
+[dependency-groups]
+dev = ["mypy", "pytest", "ruff", "pandas-stubs", "holidays", "openpyxl", "playwright"]
+snowflake = ["dbt-snowflake~=1.12.0"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+packages = ["gridmiss"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

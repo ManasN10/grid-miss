@@ -1,0 +1,27 @@
+name: gridmiss
+version: "1.0.0"
+config-version: 2
+profile: gridmiss
+flags:
+  send_anonymous_usage_stats: false
+model-paths: [models]
+seed-paths: [seeds]
+macro-paths: [macros]
+test-paths: [tests]
+vars:
+  min_coverage: 0.9
+  score_start: "2019-01-01"
+models:
+  gridmiss:
+    staging: {+materialized: view, +schema: staging}
+    core: {+materialized: table, +schema: core}
+    marts: {+materialized: table, +schema: marts}
+seeds:
+  gridmiss:
+    +schema: seeds
+    operators:
+      +column_types: {retired_on: date, is_generation_only: boolean}
+    ba_station_map:
+      +column_types: {weight: double}
+    us_holidays:
+      +column_types: {holiday_date: date}

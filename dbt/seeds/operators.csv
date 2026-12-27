@@ -1,0 +1,73 @@
+operator_id,operator_name,region,timezone,is_generation_only,retired_on
+AEC,PowerSouth Energy Cooperative,SE,America/Chicago,False,2021-09-01
+AECI,"Associated Electric Cooperative, Inc.",MIDW,America/Chicago,False,
+AVA,Avista Corporation,NW,America/Los_Angeles,False,
+AVRN,"Avangrid Renewables, LLC",NW,America/Los_Angeles,True,
+AZPS,Arizona Public Service Company,SW,America/Phoenix,False,
+BANC,Balancing Authority of Northern California,CAL,America/Los_Angeles,False,
+BHBA,Black Hills Energy,NW,America/Denver,False,
+BPAT,Bonneville Power Administration,NW,America/Los_Angeles,False,
+CHPD,Public Utility District No. 1 of Chelan County,NW,America/Los_Angeles,False,
+CISO,California Independent System Operator,CAL,America/Los_Angeles,False,
+CPLE,Duke Energy Progress East,CAR,America/New_York,False,
+CPLW,Duke Energy Progress West,CAR,America/New_York,False,
+DEAA,"Arlington Valley, LLC",SW,America/Phoenix,True,
+DOPD,PUD No. 1 of Douglas County,NW,America/Los_Angeles,False,
+DUK,Duke Energy Carolinas,CAR,America/New_York,False,
+EEI,"Electric Energy, Inc.",MIDW,America/Chicago,True,2020-02-29
+EPE,El Paso Electric Company,SW,America/Denver,False,
+ERCO,"Electric Reliability Council of Texas, Inc.",TEX,America/Chicago,False,
+FMPP,Florida Municipal Power Pool,FLA,America/New_York,False,
+FPC,"Duke Energy Florida, Inc.",FLA,America/New_York,False,
+FPL,Florida Power & Light Co.,FLA,America/New_York,False,
+GCPD,"Public Utility District No. 2 of Grant County, Washington",NW,America/Los_Angeles,False,
+GLHB,GridLiance,MIDW,America/Chicago,True,2022-09-01
+GRID,"Gridforce Energy Management, LLC",NW,America/Los_Angeles,True,
+GRIF,"Griffith Energy, LLC",SW,America/Phoenix,True,2023-11-01
+GRMA,"Gila River Power, LLC",SW,America/Phoenix,True,2018-05-03
+GVL,Gainesville Regional Utilities,FLA,America/New_York,False,
+GWA,"NaturEner Power Watch, LLC",NW,America/Denver,True,
+HGMA,"New Harquahala Generating Company, LLC",SW,America/Phoenix,True,2025-06-01
+HST,City of Homestead,FLA,America/New_York,False,
+IID,Imperial Irrigation District,CAL,America/Los_Angeles,False,
+IPCO,Idaho Power Company,NW,America/Los_Angeles,False,
+ISNE,ISO New England,NE,America/New_York,False,
+JEA,JEA,FLA,America/New_York,False,
+LDWP,Los Angeles Department of Water and Power,CAL,America/Los_Angeles,False,
+LGEE,Louisville Gas and Electric Company and Kentucky Utilities Company,MIDW,America/New_York,False,
+MISO,"Midcontinent Independent System Operator, Inc.",MIDW,America/New_York,False,
+NEVP,Nevada Power Company,NW,America/Los_Angeles,False,
+NSB,Utilities Commission of New Smyrna Beach,FLA,America/New_York,False,2020-01-08
+NWMT,NorthWestern Corporation,NW,America/Denver,False,
+NYIS,New York Independent System Operator,NY,America/New_York,False,
+OVEC,Ohio Valley Electric Corporation,MIDA,America/New_York,False,2018-12-01
+PACE,PacifiCorp East,NW,America/Denver,False,
+PACW,PacifiCorp West,NW,America/Los_Angeles,False,
+PGE,Portland General Electric Company,NW,America/Los_Angeles,False,
+PJM,"PJM Interconnection, LLC",MIDA,America/New_York,False,
+PNM,Public Service Company of New Mexico,SW,America/Denver,False,
+PSCO,Public Service Company of Colorado,NW,America/Denver,False,
+PSEI,"Puget Sound Energy, Inc.",NW,America/Los_Angeles,False,
+SC,South Carolina Public Service Authority,CAR,America/New_York,False,
+SCEG,"Dominion Energy South Carolina, Inc.",CAR,America/New_York,False,
+SCL,Seattle City Light,NW,America/Los_Angeles,False,
+SEC,Seminole Electric Cooperative,FLA,America/New_York,False,
+SEPA,Southeastern Power Administration,SE,America/Chicago,True,
+SIKE,Sikeston Board Of Municipal Utilities,MIDW,America/Chicago,True,
+SOCO,"Southern Company Services, Inc. - Trans",SE,America/Chicago,False,
+SPA,Southwestern Power Administration,CENT,America/Chicago,False,
+SRP,Salt River Project Agricultural Improvement and Power District,SW,America/Phoenix,False,
+SWPP,Southwest Power Pool,CENT,America/Chicago,False,
+SWPW,Southwest Power Pool West Balancing Authority Area,NW,America/Chicago,False,
+TAL,City of Tallahassee,FLA,America/New_York,False,
+TEC,Tampa Electric Company,FLA,America/New_York,False,
+TEPC,Tucson Electric Power,SW,America/Phoenix,False,
+TIDC,Turlock Irrigation District,CAL,America/Los_Angeles,False,
+TPWR,"City of Tacoma, Department of Public Utilities, Light Division",NW,America/Los_Angeles,False,
+TVA,Tennessee Valley Authority,TEN,America/Chicago,False,
+WACM,Western Area Power Administration - Rocky Mountain Region,NW,America/Denver,False,2026-04-01
+WALC,Western Area Power Administration - Desert Southwest Region,SW,America/Phoenix,False,
+WAUE,Western Area Power Administration - Upper Great Plains East,NW,America/Denver,False,2015-10-01
+WAUW,Western Area Power Administration - Upper Great Plains West,NW,America/Denver,False,2026-04-01
+WWA,"NaturEner Wind Watch, LLC",NW,America/Denver,True,2025-10-01
+YAD,"Alcoa Power Generating, Inc. - Yadkin Division",CAR,America/New_York,True,
