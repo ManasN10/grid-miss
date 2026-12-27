@@ -1,7 +1,7 @@
 -- Every sum uses scored hours only, so forecast and naive face the same hours.
 with latest as (select max(hour_utc) as last_hour from {{ ref('fct_forecast_hour') }}),
 windows as (
-    select 'last_12_months' as score_window, last_hour - interval '365 days' as after_hour
+    select 'last_12_months' as score_window, last_hour - interval '{{ var('window_days') }} days' as after_hour
     from latest
     union all
     select 'since_2019', cast('{{ var("score_start") }}' as timestamp) from latest
@@ -35,7 +35,7 @@ picks as (
 resampled as (
     select
         p.score_window, p.operator_id, p.draw,
-        1 - sum(n.abs_error) / sum(n.naive_error) as skill
+        1 - sum(n.abs_error) / nullif(sum(n.naive_error), 0) as skill
     from picks p
     join numbered n
         on n.score_window = p.score_window and n.operator_id = p.operator_id
@@ -57,7 +57,7 @@ scores as (
         sum(abs_error) / sum(demand) as wape,
         sum(pct_error) / sum(n_hours) as mape,
         sum(net_error) / sum(demand) as bias_pct,
-        1 - sum(abs_error) / sum(naive_error) as skill_vs_naive
+        1 - sum(abs_error) / nullif(sum(naive_error), 0) as skill_vs_naive
     from weekly group by 1, 2
 )
 select

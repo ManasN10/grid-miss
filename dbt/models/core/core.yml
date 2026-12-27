@@ -34,4 +34,4 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: [gap_over_3h, demand_not_positive, demand_jump, forecast_equals_demand_24h, forecast_not_positive]
+                values: [gap_over_3h, demand_not_positive, demand_implausible, demand_jump, forecast_equals_demand_24h, forecast_not_positive, forecast_implausible]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Miss: who forecasts electricity demand best?</title>
+<meta name="description" content="A daily ranking of U.S. grid operators' day-ahead electricity demand forecasts.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Which U.S. grid operators forecast tomorrow's electricity demand best?</h1>
+  <p id="stale" role="alert" hidden></p>
+  <p class="lede" id="answer">Loading the latest scores.</p>
+  <p class="muted" id="updated"></p>
+
+  <h2>Forecast skill by operator</h2>
+  <p>Skill compares each operator's day-ahead forecast with a free one: demand in the same
+    hour a week earlier. A score of 1 is perfect, 0 is no better than last week, and below 0 is
+    worse. This puts a small city utility and a 13-state grid on one scale.
+    <a href="method.html">How it is measured</a></p>
+  <fieldset id="windows">
+    <legend>Hours scored</legend>
+    <label><input type="radio" name="w" value="rows" checked> Last 12 months</label>
+    <label><input type="radio" name="w" value="rows_since_2019"> Since 2019</label>
+  </fieldset>
+  <figure>
+    <div id="board"></div>
+    <figcaption>Dot: skill. Line: 95% interval from resampling whole weeks. A hollow dot marks
+      an operator whose forecast sits steadily above or below demand. That can mean the two
+      numbers cover different territory, not that the forecast is careless.</figcaption>
+  </figure>
+  <div class="scroll"><table id="table"></table></div>
+
+  <h2>Does extreme weather break the forecasts?</h2>
+  <p id="finding"></p>
+  <figure>
+    <div id="bands"></div>
+    <figcaption>Error as a share of demand, by local temperature, all years since 2019. Dot:
+      the middle operator. Line: the middle half of operators. Operators with under 100 hours in
+      a band are left out of it.</figcaption>
+  </figure>
+
+  <h2>Not ranked</h2>
+  <p>These operators report to EIA but are left out of the ranking, for the reason shown.</p>
+  <details><summary>Show the list</summary><div class="scroll"><table id="excluded"></table></div></details>
+
+  <h2>Do the numbers add up?</h2>
+  <p id="recon"></p>
+</main>
+<footer>
+  <p>Demand and forecasts: <a href="https://www.eia.gov/electricity/gridmonitor/">U.S. Energy
+    Information Administration, Hourly Electric Grid Monitor</a>. Temperature:
+    <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA
+    National Centers for Environmental Information, GHCNh</a>. The weather data was modified:
+    observations were filtered, converted to Fahrenheit and averaged by operator. Neither agency
+    endorses this page.</p>
+</footer>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/plot.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

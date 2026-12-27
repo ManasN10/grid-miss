@@ -15,6 +15,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from scipy.stats import t
 
 from . import config
 from .publish import write_json
@@ -60,8 +61,6 @@ def fit(df: pd.DataFrame, outcome: str) -> dict[str, Any]:
         cov_kwds={"groups": np.column_stack([op, day]), "df_correction": True},
         use_t=True,
     )
-    from scipy.stats import t
-
     crit = float(t.ppf(0.975, df_t))
     out: dict[str, Any] = {"n_hours": len(df), "operators": int(op.max() + 1)}
     out["days"] = int(day.max() + 1)
@@ -84,7 +83,9 @@ def run() -> dict[str, Any]:
         "main": fit(df, "ape"),
         "ape_capped_at_100": fit(capped, "ape"),
         "error_over_median_demand": fit(df, "scaled_error"),
-        "since_2023": fit(capped[pd.to_datetime(capped["date_local"]) >= "2023-01-01"], "ape"),
+        "since_2023": fit(
+            capped[pd.to_datetime(capped["date_local"]) >= pd.Timestamp(2023, 1, 1)], "ape"
+        ),
     }
     body = {
         "unit": "percentage points of absolute percentage error per degree F",

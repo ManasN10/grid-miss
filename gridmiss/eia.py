@@ -7,6 +7,7 @@ Periods are hour-ending UTC, as EIA publishes them.
 import datetime as dt
 import json
 import logging
+import math
 import zipfile
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
@@ -38,7 +39,9 @@ def parse_period(text: str) -> dt.datetime:
 # --- API -------------------------------------------------------------------
 
 
-def api_params(start: dt.date, end: dt.date, offset: int) -> list[tuple[str, str]]:
+def api_params(
+    start: dt.date, end: dt.date, offset: int
+) -> list[tuple[str, str | int | float | bool | None]]:
     return [
         ("frequency", "hourly"),
         ("data[0]", "value"),
@@ -110,21 +113,24 @@ def fetch_bulk(client: httpx.Client, max_age_hours: float = 6) -> Path:
         ]
     )
     part = out.with_name("eba.part")
-    with zipfile.ZipFile(zipped) as z, z.open(z.namelist()[0]) as f:
-        with pq.ParquetWriter(part, schema) as w:
-            for respondent, kind, data in bulk_series(f):
-                n = len(data)
-                w.write_table(
-                    pa.table(
-                        {
-                            "respondent": [respondent] * n,
-                            "type": [kind] * n,
-                            "period": [p for p, _ in data],
-                            "value": [None if v in (None, "") else float(v) for _, v in data],
-                        },
-                        schema=schema,
-                    )
+    with (
+        zipfile.ZipFile(zipped) as z,
+        z.open(z.namelist()[0]) as f,
+        pq.ParquetWriter(part, schema) as w,
+    ):
+        for respondent, kind, data in bulk_series(f):
+            n = len(data)
+            w.write_table(
+                pa.table(
+                    {
+                        "respondent": [respondent] * n,
+                        "type": [kind] * n,
+                        "period": [p for p, _ in data],
+                        "value": [None if v in (None, "") else float(v) for _, v in data],
+                    },
+                    schema=schema,
                 )
+            )
     part.replace(out)
     zipped.unlink()
     return out
@@ -148,13 +154,18 @@ def raw_path(respondent: str, day: dt.date) -> Path:
     return config.data_dir() / "raw" / "eia" / f"{day:%Y-%m}" / f"{respondent}_{day}.json"
 
 
+def whole_mw(value: float | None) -> float | None:
+    """The API rounds to whole megawatts, halves up. The bulk file does not, so match it."""
+    return None if value is None else float(math.floor(value + 0.5))
+
+
 def write_raw(rows: Iterable[Row]) -> int:
     """One file per respondent-day. A changed day keeps its old version beside it."""
     days: dict[tuple[str, dt.date], list] = defaultdict(list)
     for respondent, kind, period, value in rows:
         t = parse_period(period)
         days[respondent, t.date()].append(
-            {"period": f"{t:%Y-%m-%d %H:%M:%S}", "type": kind, "value": value}
+            {"period": f"{t:%Y-%m-%d %H:%M:%S}", "type": kind, "value": whole_mw(value)}
         )
     for (respondent, day), items in days.items():
         items.sort(key=lambda i: (i["period"], i["type"]))
@@ -172,9 +183,14 @@ def write_raw(rows: Iterable[Row]) -> int:
     return len(days)
 
 
-def extract(start: dt.date, end: dt.date, source: str | None = None) -> int:
+def extract(
+    start: dt.date,
+    end: dt.date,
+    source: str | None = None,
+    client: httpx.Client | None = None,
+) -> int:
     source = source or config.eia_source()
-    with httpx.Client(timeout=120, follow_redirects=True) as client:
+    with client or httpx.Client(timeout=120, follow_redirects=True) as client:
         if source == "api":
             n = write_raw(api_rows(client, start, end, config.eia_api_key()))
         else:

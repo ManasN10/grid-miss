@@ -4,9 +4,9 @@ with latest as (select max(hour_utc) as last_hour from {{ ref('fct_forecast_hour
 recent as (
     select
         f.operator_id,
-        sum(case when f.is_scored then 1 else 0 end) / 8760.0 as coverage_12m
+        sum(case when f.is_scored then 1 else 0 end) / ({{ var('window_days') }} * 24.0) as coverage_12m
     from {{ ref('fct_forecast_hour') }} f cross join latest
-    where f.hour_utc > latest.last_hour - interval '365 days'
+    where f.hour_utc > latest.last_hour - interval '{{ var('window_days') }} days'
     group by 1
 ),
 size as (

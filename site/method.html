@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Grid Miss measures forecasts</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">Back to the ranking</a></p>
+  <h1>How it is measured</h1>
+
+  <h2>What is compared</h2>
+  <p>Every balancing authority reports two hourly numbers to EIA: a demand forecast made the day
+    before, and the demand that happened. This site collects both from January 2019 onward and
+    keeps EIA's later corrections as new versions. The newest version counts.</p>
+
+  <h2>The skill score</h2>
+  <p>The free forecast is demand in the same hour one week earlier. Skill is 1 minus the
+    operator's average miss divided by the free forecast's average miss, on exactly the same
+    hours. An hour counts only when the forecast, the demand and the week-earlier demand all
+    exist and none looks broken.</p>
+  <p>The interval comes from redrawing whole weeks 1,000 times. Weeks stay in one piece because
+    a bad Tuesday often follows a bad Monday.</p>
+  <p>WAPE is the sum of misses divided by the sum of demand. Bias is the same with signs kept, so
+    a positive bias means the forecasts ran high. MAPE is listed for reference and never used for
+    ranking, because it explodes when demand is small.</p>
+
+  <h2>Who is ranked</h2>
+  <p>An operator is ranked when at least 90% of the last 12 months' hours can be scored. EIA names
+    eight operators whose forecast and demand cover different customers because of pseudo-ties and
+    dynamic scheduling. They are left out, with the reason, at the bottom of the ranking. An
+    operator with a hollow dot was not named by EIA, but its forecast sits steadily to one side of
+    demand, by over 5%, so the same thing may be happening there.</p>
+
+  <h2>Hours that are flagged and not scored</h2>
+  <ul>
+    <li>No demand reported for more than 3 hours in a row.</li>
+    <li>Demand or forecast at or below zero, above 4 times the operator's usual level, or below a
+      fifth of it.</li>
+    <li>Demand that jumps by over 5 times the operator's usual hourly change.</li>
+    <li>A forecast exactly equal to demand for 24 hours or more. EIA fills some missing demand
+      with the forecast, which would look like a perfect score.</li>
+  </ul>
+  <p>Shorter fills by EIA cannot be seen in this data, so a few hours may be scored too kindly.</p>
+
+  <h2>Weather</h2>
+  <p>Each operator is matched to one to five airport stations in the main cities it serves,
+    weighted by metro population. That is a simplification for operators that cover many states.
+    The estimate relates each hour's percentage error to degrees above and below 65&deg;F, after
+    removing each operator's average and each hour of the week's average. Its interval allows for
+    errors that move together within an operator and within a day. It describes a pattern and does
+    not show that weather caused any miss.</p>
+</main>
+<footer><p>Sources: <a href="https://www.eia.gov/electricity/gridmonitor/">EIA Hourly Electric Grid
+  Monitor</a>, <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA
+  GHCNh</a> (modified), U.S. Census Bureau metro population estimates.</p></footer>
+</body>
+</html>

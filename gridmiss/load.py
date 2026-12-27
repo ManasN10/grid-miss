@@ -104,9 +104,7 @@ def load_eia(con: duckdb.DuckDBPyConnection, start: dt.date, end: dt.date) -> in
             {"glob": f"{folder}/*.json", "start": start, "end": end},
         )
         seen += _count(con, "stage")
-        con.execute(
-            APPEND_EIA, {"start": start, "stop": end + dt.timedelta(days=1), "now": now}
-        )
+        con.execute(APPEND_EIA, {"start": start, "stop": end + dt.timedelta(days=1), "now": now})
     if seen == 0:
         raise RuntimeError(f"no raw EIA files for {start} to {end}: run extract first")
     added = _count(con, "raw.raw_eia") - before

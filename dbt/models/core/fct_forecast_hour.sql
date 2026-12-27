@@ -42,11 +42,11 @@ marked as (
         h.*,
         abs(demand_mw - lag(demand_mw) over (partition by h.operator_id order by hour_utc))
             as change_mw,
-        c.median_change_mw,
+        c.median_change_mw, c.median_mw,
         case when demand_mw is null then 1 else 0 end as is_missing,
         case when forecast_mw = demand_mw then 1 else 0 end as is_equal
     from hours h
-    left join {{ ref('int_operator_year_change') }} c
+    left join {{ ref('int_operator_year_typical') }} c
         on c.operator_id = h.operator_id and c.year_utc = extract(year from h.hour_utc)
 ),
 runs as (
@@ -71,9 +71,15 @@ flagged as (
         case
             when is_missing = 1 and missing_len > 3 then 'gap_over_3h'
             when demand_mw <= 0 then 'demand_not_positive'
+            -- No real grid runs at 4 times or a fifth of its own usual load. The jump
+            -- rule alone misses the middle hours of a spike that lasts several hours.
+            when demand_mw > 4 * median_mw or demand_mw < 0.2 * median_mw
+                then 'demand_implausible'
             when change_mw > 5 * median_change_mw then 'demand_jump'
             when is_equal = 1 and equal_len >= 24 then 'forecast_equals_demand_24h'
             when forecast_mw <= 0 then 'forecast_not_positive'
+            when forecast_mw > 4 * median_mw or forecast_mw < 0.2 * median_mw
+                then 'forecast_implausible'
         end as flag_reason
     from sized
 ),
@@ -81,7 +87,8 @@ scored as (
     select
         f.*,
         -- A bad forecast a week ago does not spoil that hour's demand.
-        case when coalesce(n.flag_reason, 'forecast_not_positive') = 'forecast_not_positive'
+        case when n.flag_reason is null
+                or n.flag_reason in ('forecast_not_positive', 'forecast_implausible')
              then n.demand_mw end as naive_mw
     from flagged f
     left join flagged n

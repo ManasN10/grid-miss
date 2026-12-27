@@ -14,7 +14,8 @@ WINDOWS = ("last_12_months", "since_2019")
 
 ROWS = """
 select s.operator_id, o.name, o.region, o.median_demand_mw, s.n_hours, s.mae_mw, s.wape,
-       s.mape, s.bias_pct, s.skill_vs_naive, s.skill_lo, s.skill_hi, s.skill_rank as rank
+       s.mape, s.bias_pct, s.skill_vs_naive, s.skill_lo, s.skill_hi, s.skill_rank as rank,
+       abs(s.bias_pct) > 0.05 and abs(s.bias_pct) > 0.75 * s.wape as steady_gap
 from marts.operator_scorecard s join core.dim_operator o using (operator_id)
 where s.score_window = ? and o.is_ranked order by s.skill_rank, s.operator_id
 """

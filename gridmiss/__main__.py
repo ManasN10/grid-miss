@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import config, eia, ghcnh, load, publish, weather_model
+from . import config, eia, ghcnh, load, publish, sample, weather_model
 
 
 def day(text: str) -> dt.date:
@@ -31,6 +31,7 @@ def bounds(a: argparse.Namespace) -> tuple[dt.date, dt.date]:
 
 
 def dbt(*args: str) -> None:
+    """Run dbt against the current warehouse, from the project's own environment."""
     folder = config.ROOT / "dbt"
     env = {
         **os.environ,
@@ -60,6 +61,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("args", nargs=argparse.REMAINDER)
     sub.add_parser("publish")
     sub.add_parser("weather-model")
+    sub.add_parser("sample")
     a = p.parse_args(argv)
 
     if a.cmd == "extract":
@@ -79,6 +81,8 @@ def main(argv: list[str] | None = None) -> None:
         publish.publish()
     elif a.cmd == "weather-model":
         weather_model.run()
+    elif a.cmd == "sample":
+        sample.build(dbt)
     elif a.cmd == "refresh":
         start, end = bounds(a)
         eia.extract(start, end)

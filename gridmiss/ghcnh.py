@@ -56,12 +56,12 @@ def fetch(client: httpx.Client, station: str, year: int, refresh: bool) -> bool:
     return True
 
 
-def extract(first_year: int, last_year: int) -> int:
+def extract(first_year: int, last_year: int, client: httpx.Client | None = None) -> int:
     """Finished years are kept once downloaded. A year stays open for 45 days."""
     fresh = (dt.date.today() - dt.timedelta(days=45)).year
     jobs = [(s, y) for y in range(first_year, last_year + 1) for s in stations()]
-    with httpx.Client(timeout=120) as client, ThreadPoolExecutor(8) as pool:
-        ok = sum(pool.map(lambda j: fetch(client, *j, refresh=j[1] >= fresh), jobs))
+    with client or httpx.Client(timeout=120) as client, ThreadPoolExecutor(8) as pool:
+        ok = sum(pool.map(lambda j: fetch(client, j[0], j[1], j[1] >= fresh), jobs))
     log.info("weather: %d of %d station-years available", ok, len(jobs))
     if ok == 0:
         raise RuntimeError("no weather files could be downloaded")

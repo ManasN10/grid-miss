@@ -10,6 +10,7 @@ macro-paths: [macros]
 test-paths: [tests]
 vars:
   min_coverage: 0.9
+  window_days: 365
   score_start: "2019-01-01"
 models:
   gridmiss:
