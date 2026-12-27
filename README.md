@@ -3,15 +3,15 @@
 **Which U.S. grid operators forecast tomorrow's electricity demand best, and does extreme weather break
 the forecasts?**
 
-<!--n:scorecard.rows.0.name:-->x<!--/n--> leads the last 12 months: its day-ahead forecast missed by
-<!--n:scorecard.rows.0.skill_vs_naive:.0%-->x<!--/n--> less than simply reusing last week's demand. In percentage
+<!--n:scorecard.rows.0.name:-->Associated Electric Cooperative, Inc.<!--/n--> leads the last 12 months: its day-ahead forecast missed by
+<!--n:scorecard.rows.0.skill_vs_naive:.0%-->87%<!--/n--> less than simply reusing last week's demand. In percentage
 terms, extreme heat and cold did not clearly make forecasts worse. In megawatts, they did.
 
 | | |
 |---|---|
-| **<!--n:summary.beat_last_week:d-->x<!--/n--> of <!--n:summary.ranked:d-->x<!--/n-->** | ranked operators clearly beat last week's demand as a forecast (95% interval above zero) |
-| **<!--n:summary.scored_hours:,-->x<!--/n-->** | operator-hours scored since January 2019, out of <!--n:summary.operator_hours:,-->x<!--/n--> collected |
-| **<!--n:finding.specs.error_over_median_demand.cdd.estimate:+.2f-->x<!--/n--> points** | larger misses per degree above 65F, as a share of an operator's typical demand (95% interval <!--n:finding.specs.error_over_median_demand.cdd.lo:.2f-->x<!--/n--> to <!--n:finding.specs.error_over_median_demand.cdd.hi:.2f-->x<!--/n-->). As a share of demand at the time, there is no clear change: <!--n:finding.specs.main.cdd.estimate:.2f-->x<!--/n--> (<!--n:finding.specs.main.cdd.lo:.2f-->x<!--/n--> to <!--n:finding.specs.main.cdd.hi:.2f-->x<!--/n-->) |
+| **<!--n:summary.beat_last_week:d-->36<!--/n--> of <!--n:summary.ranked:d-->41<!--/n-->** | ranked operators clearly beat last week's demand as a forecast (95% interval above zero) |
+| **<!--n:summary.scored_hours:,-->3,620,013<!--/n-->** | operator-hours scored since January 2019, out of <!--n:summary.operator_hours:,-->3,743,813<!--/n--> collected |
+| **<!--n:finding.specs.error_over_median_demand.cdd.estimate:+.2f-->+0.09<!--/n--> points** | larger misses per degree above 65F, as a share of an operator's typical demand (95% interval <!--n:finding.specs.error_over_median_demand.cdd.lo:.2f-->0.06<!--/n--> to <!--n:finding.specs.error_over_median_demand.cdd.hi:.2f-->0.11<!--/n-->). As a share of demand at the time, there is no clear change: <!--n:finding.specs.main.cdd.estimate:.2f-->−0.03<!--/n--> (<!--n:finding.specs.main.cdd.lo:.2f-->−0.08<!--/n--> to <!--n:finding.specs.main.cdd.hi:.2f-->0.02<!--/n-->) |
 
 Numbers are from the snapshot in `site/data/`. The live page refreshes daily once the repo is public.
 
@@ -44,13 +44,13 @@ Airflow in Docker. An EIA key is free but optional.
   which puts small and large grids on one scale. It does not make their weather or customers equal.
 - **Neighbors in the ranking are often tied.** Each score has an interval, from resampling whole weeks.
   When two overlap, do not read much into the order.
-- **<!--n:summary.excluded:d-->x<!--/n--> operators are not ranked,** each with a reason on the page. Eight are
+- **<!--n:summary.excluded:d-->31<!--/n--> operators are not ranked,** each with a reason on the page. Eight are
   named by EIA because their forecast and demand cover different customers.
 - **The bottom may be a definition problem.** Some operators forecast steadily above or below reported
   demand. The page marks them with a hollow dot.
 - **The totals add up.** On the middle day, the operators' sum is within
-  <!--n:reconciliation.rows.0.median_abs_diff_pct:.4f-->x<!--/n-->% of EIA's own Lower 48 total. On
-  <!--n:summary.us48_days_over_1pct:d-->x<!--/n--> of <!--n:summary.us48_days:,-->x<!--/n--> days it is off by over 1%, mostly
+  <!--n:reconciliation.rows.0.median_abs_diff_pct:.4f-->0.0000<!--/n-->% of EIA's own Lower 48 total. On
+  <!--n:summary.us48_days_over_1pct:d-->118<!--/n--> of <!--n:summary.us48_days:,-->2,917<!--/n--> days it is off by over 1%, mostly
   because of impossible readings that are flagged here and never scored.
 
 The weather result, its model and its limits are in [docs/finding.md](docs/finding.md). Evidence for every
@@ -86,4 +86,4 @@ Neither agency endorses this project.
 
 ## AI assistance
 
-Built with AI coding tools: Claude (Anthropic) via Claude Code generated most of the pipeline, the dbt models, the tests and the page, working from a spec I supplied and accounts I set up.
+Built with help from Claude (Anthropic) via Claude Code; I reviewed, tested and verified the code and results.

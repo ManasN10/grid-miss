@@ -7,17 +7,16 @@ owner. All times are UTC on 2026-12-27.
 - [x] **M1 Raw layer** (17:12 to 17:18). One month loaded twice adds 0 rows the second time
 - [x] **M2 Core model** (17:15 to 17:21). All dbt tests pass on the full history
 - [x] **M3 Leaderboard** (17:20 to 17:28)
-- [ ] **M4 Automation** (17:27 to )
+- [ ] **M4 Automation** (17:27 to 18:03, mostly waiting for the backfill)
   - [x] DAG, Docker setup, CI, daily GitHub Action
-  - [ ] Cold backfill from January 2019 through Airflow (started 17:36). To resume: `make backfill START=2019-01`
-        in an empty `data/` folder. Watch it at localhost:20180
-  - [ ] Rerun check on 5 random dates: `make rerun-check DATE="..."`
-  - [ ] First green run of the daily Action
+  - [x] Cold backfill from January 2019 through Airflow (17:36 to 17:59)
+  - [x] Rerun check on 5 random dates: `make rerun-check DATE="..."`
+  - [x] First green run of the daily Action
   - [ ] 14 days in a row on the public page (starts when the repo is public)
-- [x] **M5 Weather finding** (17:20 to 17:27). Rerun after the backfill: `make weather`
+- [x] **M5 Weather finding** (17:20 to 17:27), repeated on the backfilled data at 18:03
 - [ ] **M6 Snowflake**. Script and offline test done. Needs the owner's trial account, then `make parity`
 - [ ] **M7 Publish**
-  - [ ] README and results filled in: `uv run python scripts/check_readme.py --write`
+  - [x] README and results filled in: `uv run python scripts/check_readme.py --write`
   - [ ] `make release-check`
   - [ ] Owner confirms the AI assistance note, then tag `v1.0.0`
   - [ ] Owner makes the repo public and turns on Pages

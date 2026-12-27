@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-27T17:23:26Z",
- "data_through": "2026-12-27T09:00:00Z",
+ "generated_at": "2026-12-27T18:03:30Z",
+ "data_through": "2026-12-27T17:00:00Z",
  "rows": [
   {
    "region": "US48",
    "days": 2917,
-   "median_abs_diff_pct": 3.9e-05,
+   "median_abs_diff_pct": 2.1e-05,
    "median_diff_pct": 0.0,
    "worst_day": "2021-10-19",
    "worst_diff_pct": 41998.928167
@@ -79,7 +79,7 @@
    "days": 2916,
    "median_abs_diff_pct": 0.0,
    "median_diff_pct": 0.0,
-   "worst_day": "2019-01-19",
+   "worst_day": "2023-04-15",
    "worst_diff_pct": 0.0
   },
   {

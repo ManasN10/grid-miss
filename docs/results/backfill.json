@@ -1,0 +1,13 @@
+{
+ "run_id": "manual__2026-12-27T17:36:30.253421+00:00",
+ "state": "success",
+ "conf": {
+  "start": "2019-01"
+ },
+ "started": "2026-12-27 17:36 UTC",
+ "minutes": 22.9,
+ "months": 96,
+ "tasks": 198,
+ "failed": 0,
+ "retried": 0
+}

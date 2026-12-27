@@ -39,10 +39,12 @@ grid-miss/
     load.py                    # raw files to warehouse, by target
     publish.py                 # marts to site/data/*.json
     weather_model.py
-  seeds/
-    ba_station_map.csv         # operator, station, weight, source
-    excluded_operators.csv     # operator, reason, source
   dbt/
+    seeds/
+      operators.csv            # name, region, time zone, retirement
+      ba_station_map.csv       # operator, station, weight, source
+      excluded_operators.csv   # operator, reason, source
+      us_holidays.csv
     models/staging/            stg_eia__demand, stg_eia__forecast, stg_ghcnh__hourly
     models/core/               dim_operator, dim_hour, fct_forecast_hour
     models/marts/              operator_scorecard, error_by_weather_band, reconciliation
@@ -60,6 +62,7 @@ Every repo also has `README.md`, `SPEC.md`, `ARCHITECTURE.md`, `Makefile`, `.env
 | Source or service | Access | Limits and traps |
 |---|---|---|
 | EIA hourly grid data | `GET https://api.eia.gov/v2/electricity/rto/region-data/data/`. Free key | At most 5,000 rows per request; page with `offset` and `length`. Types `D` (demand) and `DF` (day-ahead forecast). `frequency=hourly` returns UTC periods. The respondent list mixes operators with regions and the U.S. total, so filter to operators |
+| EIA bulk file | `https://www.eia.gov/opendata/bulk/EBA.zip`, 700 MB, no key | The same series, used when no API key is set. Not rounded to whole MW like the API, and it leaves out SWPW |
 | EIA revisions | Same route | Values change after first release. Re-pull a trailing 10 days each run |
 | NOAA GHCNh | Yearly station files (PSV or Parquet) from NCEI and the AWS open data bucket. No key | Replaces ISD. Temperature is in Celsius with quality flags; keep only values that pass. Several reports can fall in one hour |
 | Snowflake | Trial account | Ends after 30 days or when the balance runs out. Start at M6 only |
@@ -77,8 +80,8 @@ fct_forecast_hour(operator_id, hour_utc, demand_mw, forecast_mw, naive_mw,
         error_mw, abs_pct_error, temp_f, hdd, cdd, is_flagged, flag_reason, loaded_at)
         -- unique (operator_id, hour_utc); incremental merge on that key
 
-operator_scorecard(operator_id, window, n_hours, mae_mw, wape, mape, bias_pct,
-        skill_vs_naive, skill_lo, skill_hi, rank)
+operator_scorecard(operator_id, score_window, n_hours, mae_mw, wape, mape, bias_pct,
+        skill_vs_naive, skill_lo, skill_hi, skill_rank)
 error_by_weather_band(operator_id, band, n_hours, wape, bias_pct)
 reconciliation(date_utc, region, sum_operators_mwh, eia_total_mwh, diff_pct)
 ```
@@ -95,7 +98,7 @@ Page contract: `site/data/scorecard.json` with `generated_at`, `window`, `rows[]
 - WAPE is total absolute error divided by total demand.
 - Skill intervals: block bootstrap by week, 1,000 draws, fixed seed.
 
-**Flags.** Flag, don't delete: demand at or below zero, a jump over 5 times the operator's median hourly change, a forecast equal to demand for 24 hours straight, and gaps over 3 hours. Flagged hours stay in the table and out of the scores.
+**Flags.** Flag, don't delete: demand at or below zero, a jump over 5 times the operator's median hourly change, a forecast equal to demand for 24 hours straight, gaps over 3 hours, a forecast at or below zero, and demand or forecast over 4 times or under a fifth of the operator's usual demand. Flagged hours stay in the table and out of the scores.
 
 **Weather.** Each operator maps to 1 to 5 stations with population weights that sum to 1. Average within the hour, then across stations. `cdd = max(0, temp_f - 65)`, `hdd = max(0, 65 - temp_f)`.
 
@@ -109,7 +112,7 @@ Page contract: `site/data/scorecard.json` with `generated_at`, `window`, `rows[]
 
 | Variable | Purpose | Who | Where it goes |
 |---|---|---|---|
-| `EIA_API_KEY` | EIA API access | Human (free sign-up) | `.env`, GitHub Secrets |
+| `EIA_API_KEY` | EIA API access. Optional: without it the bulk file is used | Human (free sign-up) | `.env`, GitHub Secrets |
 | `WAREHOUSE` | `duckdb` or `snowflake` | Default `duckdb` | `.env` |
 | `DUCKDB_PATH` | Warehouse file | Default `data/gridmiss.duckdb` | `.env` |
 | `SNOWFLAKE_ACCOUNT` | Parity run | Human, M6 only | `.env` |

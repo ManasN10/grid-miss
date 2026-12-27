@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T17:23:26Z",
- "data_through": "2026-12-27T09:00:00Z",
+ "generated_at": "2026-12-27T18:03:30Z",
+ "data_through": "2026-12-27T17:00:00Z",
  "rows": [
   {
    "operator_id": "AECI",
@@ -124,16 +124,16 @@
   {
    "operator_id": "BANC",
    "band": "6: 80 to 95F",
-   "n_hours": 8346,
-   "wape": 0.035918,
-   "bias_pct": 0.008127
+   "n_hours": 8347,
+   "wape": 0.035913,
+   "bias_pct": 0.008126
   },
   {
    "operator_id": "BANC",
    "band": "7: 95F and above",
-   "n_hours": 1721,
-   "wape": 0.029843,
-   "bias_pct": -0.005675
+   "n_hours": 1720,
+   "wape": 0.029857,
+   "bias_pct": -0.00568
   },
   {
    "operator_id": "BPAT",
@@ -189,49 +189,49 @@
    "band": "1: below 20F",
    "n_hours": 1753,
    "wape": 0.218818,
-   "bias_pct": 0.179339
+   "bias_pct": 0.17934
   },
   {
    "operator_id": "CHPD",
    "band": "2: 20 to 35F",
    "n_hours": 13022,
-   "wape": 0.334139,
-   "bias_pct": 0.309648
+   "wape": 0.334135,
+   "bias_pct": 0.309652
   },
   {
    "operator_id": "CHPD",
    "band": "3: 35 to 50F",
    "n_hours": 17105,
-   "wape": 0.374002,
-   "bias_pct": 0.354323
+   "wape": 0.373989,
+   "bias_pct": 0.354314
   },
   {
    "operator_id": "CHPD",
    "band": "4: 50 to 65F",
    "n_hours": 17611,
-   "wape": 0.554032,
-   "bias_pct": 0.540781
+   "wape": 0.55401,
+   "bias_pct": 0.540776
   },
   {
    "operator_id": "CHPD",
    "band": "5: 65 to 80F",
    "n_hours": 12791,
-   "wape": 0.465142,
-   "bias_pct": 0.442638
+   "wape": 0.465129,
+   "bias_pct": 0.442647
   },
   {
    "operator_id": "CHPD",
    "band": "6: 80 to 95F",
    "n_hours": 5472,
-   "wape": 0.346469,
+   "wape": 0.346468,
    "bias_pct": 0.314231
   },
   {
    "operator_id": "CHPD",
    "band": "7: 95F and above",
    "n_hours": 576,
-   "wape": 0.297751,
-   "bias_pct": 0.272096
+   "wape": 0.297782,
+   "bias_pct": 0.272061
   },
   {
    "operator_id": "CISO",
@@ -783,36 +783,36 @@
    "operator_id": "IPCO",
    "band": "3: 35 to 50F",
    "n_hours": 19948,
-   "wape": 0.035711,
-   "bias_pct": 0.016178
+   "wape": 0.03571,
+   "bias_pct": 0.016177
   },
   {
    "operator_id": "IPCO",
    "band": "4: 50 to 65F",
    "n_hours": 16146,
-   "wape": 0.04311,
-   "bias_pct": 0.020444
+   "wape": 0.043109,
+   "bias_pct": 0.020443
   },
   {
    "operator_id": "IPCO",
    "band": "5: 65 to 80F",
    "n_hours": 12711,
-   "wape": 0.04024,
-   "bias_pct": 0.01497
+   "wape": 0.040241,
+   "bias_pct": 0.014971
   },
   {
    "operator_id": "IPCO",
    "band": "6: 80 to 95F",
    "n_hours": 6578,
-   "wape": 0.033083,
-   "bias_pct": 0.007438
+   "wape": 0.033084,
+   "bias_pct": 0.007439
   },
   {
    "operator_id": "IPCO",
    "band": "7: 95F and above",
    "n_hours": 913,
-   "wape": 0.025693,
-   "bias_pct": 0.002712
+   "wape": 0.025694,
+   "bias_pct": 0.002713
   },
   {
    "operator_id": "ISNE",
@@ -1427,36 +1427,36 @@
    "operator_id": "SCEG",
    "band": "1: below 20F",
    "n_hours": 16,
-   "wape": 0.063944,
-   "bias_pct": -0.011156
+   "wape": 0.063947,
+   "bias_pct": -0.011152
   },
   {
    "operator_id": "SCEG",
    "band": "2: 20 to 35F",
    "n_hours": 1845,
-   "wape": 0.035488,
+   "wape": 0.035486,
    "bias_pct": -0.021977
   },
   {
    "operator_id": "SCEG",
    "band": "3: 35 to 50F",
    "n_hours": 9536,
-   "wape": 0.038431,
+   "wape": 0.038432,
    "bias_pct": -0.020444
   },
   {
    "operator_id": "SCEG",
    "band": "4: 50 to 65F",
    "n_hours": 17111,
-   "wape": 0.046919,
-   "bias_pct": -0.033511
+   "wape": 0.046918,
+   "bias_pct": -0.03351
   },
   {
    "operator_id": "SCEG",
    "band": "5: 65 to 80F",
    "n_hours": 26853,
    "wape": 0.057073,
-   "bias_pct": -0.042333
+   "bias_pct": -0.042332
   },
   {
    "operator_id": "SCEG",
@@ -1469,8 +1469,8 @@
    "operator_id": "SCEG",
    "band": "7: 95F and above",
    "n_hours": 228,
-   "wape": 0.024514,
-   "bias_pct": -0.009696
+   "wape": 0.024515,
+   "bias_pct": -0.009697
   },
   {
    "operator_id": "SCL",
@@ -1532,22 +1532,22 @@
    "operator_id": "SOCO",
    "band": "2: 20 to 35F",
    "n_hours": 1831,
-   "wape": 0.021103,
-   "bias_pct": -0.013021
+   "wape": 0.021052,
+   "bias_pct": -0.013138
   },
   {
    "operator_id": "SOCO",
    "band": "3: 35 to 50F",
    "n_hours": 10212,
-   "wape": 0.024618,
-   "bias_pct": -0.015443
+   "wape": 0.024552,
+   "bias_pct": -0.015537
   },
   {
    "operator_id": "SOCO",
    "band": "4: 50 to 65F",
    "n_hours": 18281,
-   "wape": 0.023994,
-   "bias_pct": -0.016839
+   "wape": 0.023955,
+   "bias_pct": -0.016881
   },
   {
    "operator_id": "SOCO",
@@ -1848,7 +1848,7 @@
    "band": "1: below 20F",
    "n_hours": 349,
    "wape": 0.035666,
-   "bias_pct": 0.017742
+   "bias_pct": 0.017743
   },
   {
    "operator_id": "TVA",
