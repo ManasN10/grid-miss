@@ -1,4 +1,4 @@
-data/
+/data/
 .env
 .venv/
 __pycache__/
@@ -9,7 +9,7 @@ __pycache__/
 dbt/target/
 dbt/logs/
 dbt/dbt_packages/
-logs/
+/logs/
 *.duckdb
 *.duckdb.wal
-site/data/live/
+
