@@ -1,0 +1,118 @@
+{
+ "generated_at": "2026-12-27T17:23:26Z",
+ "data_through": "2026-12-27T09:00:00Z",
+ "rows": [
+  {
+   "region": "US48",
+   "days": 2917,
+   "median_abs_diff_pct": 3.9e-05,
+   "median_diff_pct": 0.0,
+   "worst_day": "2021-10-19",
+   "worst_diff_pct": 41998.928167
+  },
+  {
+   "region": "CAL",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2019-05-04",
+   "worst_diff_pct": -2708.720244
+  },
+  {
+   "region": "CAR",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2019-03-10",
+   "worst_diff_pct": -70.961888
+  },
+  {
+   "region": "CENT",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2023-06-13",
+   "worst_diff_pct": 486.022039
+  },
+  {
+   "region": "FLA",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2020-04-12",
+   "worst_diff_pct": 149.781718
+  },
+  {
+   "region": "MIDA",
+   "days": 2905,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2021-10-19",
+   "worst_diff_pct": 218122.820789
+  },
+  {
+   "region": "MIDW",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2021-05-11",
+   "worst_diff_pct": -979.619877
+  },
+  {
+   "region": "NE",
+   "days": 2915,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2025-12-06",
+   "worst_diff_pct": -0.451734
+  },
+  {
+   "region": "NW",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2023-10-24",
+   "worst_diff_pct": -14.524989
+  },
+  {
+   "region": "NY",
+   "days": 2916,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2019-01-19",
+   "worst_diff_pct": 0.0
+  },
+  {
+   "region": "SE",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2019-11-03",
+   "worst_diff_pct": -78.008085
+  },
+  {
+   "region": "SW",
+   "days": 2917,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2019-03-12",
+   "worst_diff_pct": 41.707855
+  },
+  {
+   "region": "TEN",
+   "days": 2904,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2021-08-20",
+   "worst_diff_pct": -1978.270701
+  },
+  {
+   "region": "TEX",
+   "days": 2916,
+   "median_abs_diff_pct": 0.0,
+   "median_diff_pct": 0.0,
+   "worst_day": "2025-12-01",
+   "worst_diff_pct": -0.340537
+  }
+ ]
+}

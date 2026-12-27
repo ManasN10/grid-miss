@@ -49,13 +49,13 @@ backfill: airflow-up ## One Airflow run from START to today
 	$(COMPOSE) exec -T scheduler airflow dags unpause eia_daily
 
 rerun-check: ## Load DATE again and compare row counts and column sums
-	$(PY) scripts/rerun_check.py $(DATE)
+	$(PY) -m scripts.rerun_check $(DATE)
 
 weather: ## Re-estimate the weather result
 	$(PY) -m gridmiss weather-model
 
 parity: ## Build on DuckDB and Snowflake and compare the marts
-	uv run --frozen --group snowflake python scripts/parity.py
+	uv run --frozen --group snowflake python -m scripts.parity
 
 release-check:
 	bash scripts/release_check.sh
