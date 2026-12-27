@@ -1,0 +1,49 @@
+name: daily refresh
+# The same steps as the Airflow DAG, on GitHub's computers, so the page stays
+# fresh with the laptop closed.
+on:
+  schedule: [{cron: "23 14 * * *"}]
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: daily, cancel-in-progress: false}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: {enable-cache: true}
+      - run: make setup
+      - name: Bring back the warehouse from the last run
+        uses: actions/cache/restore@v6
+        with:
+          path: data/gridmiss.duckdb
+          key: warehouse-${{ github.run_id }}
+          restore-keys: warehouse-
+      - name: Rebuild from January 2019 if there is none
+        run: |
+          if [ ! -f data/gridmiss.duckdb ]; then
+            EIA_SOURCE=bulk uv run --frozen python -m gridmiss refresh --start 2019-01
+          fi
+      - run: make refresh
+      - run: uv run --frozen python scripts/check_page.py site
+      - name: Keep the warehouse for tomorrow
+        uses: actions/cache/save@v6
+        with:
+          path: data/gridmiss.duckdb
+          key: warehouse-${{ github.run_id }}
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: site}
+  deploy:
+    # GitHub Pages is free for public repositories only.
+    if: ${{ !github.event.repository.private }}
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -27,9 +27,10 @@ def test_loads_are_append_only_and_repeatable(home):
 def test_bootstrap_draws_never_change(home):
     with load.connect() as con:
         load.load_draws(con)
-        first = con.execute("select sum(u), count(*) from raw.bootstrap_draws").fetchall()
+        check = "select sum(cast(u * 1e9 as bigint)), count(*) from raw.bootstrap_draws"
+        first = con.execute(check).fetchall()
         load.load_draws(con)
-        assert con.execute("select sum(u), count(*) from raw.bootstrap_draws").fetchall() == first
+        assert con.execute(check).fetchall() == first
         assert first[0][1] == load.DRAWS * load.SLOTS
 
 

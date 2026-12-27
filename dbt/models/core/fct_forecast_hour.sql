@@ -111,8 +111,9 @@ select
     case when l.demand_mw > 0 then abs(l.forecast_mw - l.demand_mw) / l.demand_mw end
         as abs_pct_error,
     w.temp_f,
-    greatest(0, 65 - w.temp_f) as hdd,
-    greatest(0, w.temp_f - 65) as cdd,
+    -- Not greatest(): DuckDB skips nulls in it, and a missing reading is not 65F.
+    case when w.temp_f < 65 then 65 - w.temp_f when w.temp_f >= 65 then 0 end as hdd,
+    case when w.temp_f > 65 then w.temp_f - 65 when w.temp_f <= 65 then 0 end as cdd,
     w.weight_reporting as weather_weight,
     cast(l.started_local as date) as date_local,
     {{ hour_of_week('l.started_local') }} as hour_of_week_local,
