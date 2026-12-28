@@ -69,9 +69,9 @@ decimals. All models and tests also passed on Snowflake. From `docs/results/pari
 
 | Table | Rows, DuckDB | Rows, Snowflake | Values compared | Different | Largest difference |
 |---|---|---|---|---|---|
-| <!--n:parity.0.table:-->marts.operator_scorecard<!--/n--> | <!--n:parity.0.rows_duckdb:,-->112<!--/n--> | <!--n:parity.0.rows_snowflake:,-->112<!--/n--> | <!--n:parity.0.values_compared:,-->1,008<!--/n--> | <!--n:parity.0.values_different:d-->0<!--/n--> | <!--n:parity.0.largest_difference:.0e-->2e−16<!--/n--> |
-| <!--n:parity.1.table:-->marts.error_by_weather_band<!--/n--> | <!--n:parity.1.rows_duckdb:,-->270<!--/n--> | <!--n:parity.1.rows_snowflake:,-->270<!--/n--> | <!--n:parity.1.values_compared:,-->810<!--/n--> | <!--n:parity.1.values_different:d-->0<!--/n--> | <!--n:parity.1.largest_difference:.0e-->0e+00<!--/n--> |
-| <!--n:parity.2.table:-->marts.reconciliation<!--/n--> | <!--n:parity.2.rows_duckdb:,-->40,809<!--/n--> | <!--n:parity.2.rows_snowflake:,-->40,809<!--/n--> | <!--n:parity.2.values_compared:,-->122,427<!--/n--> | <!--n:parity.2.values_different:d-->0<!--/n--> | <!--n:parity.2.largest_difference:.0e-->0e+00<!--/n--> |
+| <!--n:parity.0.table:-->marts.operator_scorecard<!--/n--> | <!--n:parity.0.rows_duckdb:,-->112<!--/n--> | <!--n:parity.0.rows_snowflake:,-->112<!--/n--> | <!--n:parity.0.values_compared:,-->1,008<!--/n--> | <!--n:parity.0.values_different:d-->0<!--/n--> | <!--n:parity.0.largest_difference:.1g-->2e−16<!--/n--> |
+| <!--n:parity.1.table:-->marts.error_by_weather_band<!--/n--> | <!--n:parity.1.rows_duckdb:,-->270<!--/n--> | <!--n:parity.1.rows_snowflake:,-->270<!--/n--> | <!--n:parity.1.values_compared:,-->810<!--/n--> | <!--n:parity.1.values_different:d-->0<!--/n--> | <!--n:parity.1.largest_difference:.1g-->0<!--/n--> |
+| <!--n:parity.2.table:-->marts.reconciliation<!--/n--> | <!--n:parity.2.rows_duckdb:,-->40,809<!--/n--> | <!--n:parity.2.rows_snowflake:,-->40,809<!--/n--> | <!--n:parity.2.values_compared:,-->122,427<!--/n--> | <!--n:parity.2.values_different:d-->0<!--/n--> | <!--n:parity.2.largest_difference:.1g-->0<!--/n--> |
 
 The first run did not pass: 11 values in the weather table differed. The cause was in the model, and it
 was fixed there. See number 6 in [INCIDENTS.md](INCIDENTS.md).
