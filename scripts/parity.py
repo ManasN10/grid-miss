@@ -117,7 +117,9 @@ def main() -> None:
     dbt("build", "--full-refresh")
     cur.execute("use database GRIDMISS")
     result = compare(duck, cur)
-    (config.ROOT / "docs" / "results" / "parity.json").write_text(json.dumps(result, indent=1) + "\n")
+    (config.ROOT / "docs" / "results" / "parity.json").write_text(
+        json.dumps(result, indent=1) + "\n"
+    )
     print(json.dumps(result, indent=1))
     if any(r["keys_missing"] or r["values_different"] for r in result):
         sys.exit("parity: the marts differ")
