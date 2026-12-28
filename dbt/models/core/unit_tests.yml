@@ -1,0 +1,17 @@
+version: 2
+unit_tests:
+  - name: temperature_on_a_limit_stays_there
+    description: 0.1 and 0.2 times 95, over 0.3, is 94.99999999999999 without rounding
+    model: int_operator_weather
+    given:
+      - input: ref('ba_station_map')
+        rows:
+          - {operator_id: AAA, station_id: S1, weight: 0.1}
+          - {operator_id: AAA, station_id: S2, weight: 0.2}
+      - input: ref('stg_ghcnh__hourly')
+        rows:
+          - {station_id: S1, hour_utc: "2026-07-01 20:00:00", temp_f: 95}
+          - {station_id: S2, hour_utc: "2026-07-01 20:00:00", temp_f: 95}
+    expect:
+      rows:
+        - {operator_id: AAA, temp_f: 95}
