@@ -14,10 +14,10 @@ owner. All times are UTC on 2026-12-27.
   - [x] First green run of the daily Action
   - [ ] 14 days in a row on the public page (starts when the repo is public)
 - [x] **M5 Weather finding** (17:20 to 17:27), repeated on the backfilled data at 18:03
-- [ ] **M6 Snowflake**. Script and offline test done. Needs the owner's trial account, then `make parity`
+- [x] **M6 Snowflake** (2026-12-28, 01:56 to 02:01, after waiting for the trial account). First run found a rounding fault, second passed
 - [ ] **M7 Publish**
   - [x] README and results filled in: `uv run python scripts/check_readme.py --write`
-  - [ ] `make release-check`
+  - [x] `make release-check`
   - [ ] Owner confirms the AI assistance note, then tag `v1.0.0`
   - [ ] Owner makes the repo public and turns on Pages
 

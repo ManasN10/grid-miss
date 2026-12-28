@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:03:30Z",
+ "generated_at": "2026-12-28T02:02:21Z",
  "data_through": "2026-12-27T17:00:00Z",
  "rows": [
   {
@@ -79,7 +79,7 @@
    "days": 2916,
    "median_abs_diff_pct": 0.0,
    "median_diff_pct": 0.0,
-   "worst_day": "2023-04-15",
+   "worst_day": "2019-01-30",
    "worst_diff_pct": 0.0
   },
   {

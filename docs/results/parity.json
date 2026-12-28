@@ -1,0 +1,29 @@
+[
+ {
+  "table": "marts.operator_scorecard",
+  "rows_duckdb": 112,
+  "rows_snowflake": 112,
+  "keys_missing": 0,
+  "values_compared": 1008,
+  "values_different": 0,
+  "largest_difference": 2.220446049250313e-16
+ },
+ {
+  "table": "marts.error_by_weather_band",
+  "rows_duckdb": 270,
+  "rows_snowflake": 270,
+  "keys_missing": 0,
+  "values_compared": 810,
+  "values_different": 0,
+  "largest_difference": 0.0
+ },
+ {
+  "table": "marts.reconciliation",
+  "rows_duckdb": 40809,
+  "rows_snowflake": 40809,
+  "keys_missing": 0,
+  "values_compared": 122427,
+  "values_different": 0,
+  "largest_difference": 0.0
+ }
+]
