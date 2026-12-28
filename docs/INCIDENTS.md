@@ -19,3 +19,8 @@ Real failures, and the test that now catches each one.
    weather got zero heating and cooling degrees. Snowflake returns null for the same line. No result
    was affected, because the model already skipped those hours. Caught by:
    `degrees_need_a_temperature`.
+6. **An hour at exactly 95F landed in two bands.** The first Snowflake run matched DuckDB except for
+   11 of 810 values in the weather table. An operator's temperature is a weighted sum over stations,
+   and its last digit depends on the order they are added in, so a few hours sat on either side of a
+   band's limit. The temperature is now rounded to 6 decimals before it is used. Caught by:
+   `temperature_on_a_limit_stays_there`, and by `make parity`.

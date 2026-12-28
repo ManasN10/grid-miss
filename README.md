@@ -67,7 +67,6 @@ More in [docs/INCIDENTS.md](docs/INCIDENTS.md).
 ## Still open
 
 - 14 days in a row of refreshes: 0 of 14. The count starts when the page is public.
-- The Snowflake comparison is written and tested on DuckDB, and has not run on Snowflake yet.
 
 ## What could come next
 

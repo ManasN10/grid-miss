@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:03:30Z",
+ "generated_at": "2026-12-28T02:02:21Z",
  "data_through": "2026-12-27T17:00:00Z",
  "rows": [
   {
@@ -124,16 +124,16 @@
   {
    "operator_id": "BANC",
    "band": "6: 80 to 95F",
-   "n_hours": 8347,
-   "wape": 0.035913,
-   "bias_pct": 0.008126
+   "n_hours": 8346,
+   "wape": 0.035918,
+   "bias_pct": 0.008127
   },
   {
    "operator_id": "BANC",
    "band": "7: 95F and above",
-   "n_hours": 1720,
-   "wape": 0.029857,
-   "bias_pct": -0.00568
+   "n_hours": 1721,
+   "wape": 0.029843,
+   "bias_pct": -0.005675
   },
   {
    "operator_id": "BPAT",
@@ -446,16 +446,16 @@
   {
    "operator_id": "DUK",
    "band": "6: 80 to 95F",
-   "n_hours": 9317,
-   "wape": 0.028027,
-   "bias_pct": 0.00465
+   "n_hours": 9316,
+   "wape": 0.028028,
+   "bias_pct": 0.004653
   },
   {
    "operator_id": "DUK",
    "band": "7: 95F and above",
-   "n_hours": 116,
-   "wape": 0.016899,
-   "bias_pct": 0.000552
+   "n_hours": 117,
+   "wape": 0.01691,
+   "bias_pct": 0.000397
   },
   {
    "operator_id": "EPE",
@@ -1391,15 +1391,15 @@
   {
    "operator_id": "PSCO",
    "band": "3: 35 to 50F",
-   "n_hours": 15620,
+   "n_hours": 15618,
    "wape": 0.055185,
-   "bias_pct": -0.039237
+   "bias_pct": -0.039235
   },
   {
    "operator_id": "PSCO",
    "band": "4: 50 to 65F",
-   "n_hours": 16775,
-   "wape": 0.06638,
+   "n_hours": 16777,
+   "wape": 0.066379,
    "bias_pct": -0.044575
   },
   {

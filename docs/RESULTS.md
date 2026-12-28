@@ -1,7 +1,7 @@
 # Results
 
 Every number here is filled in from a file a script wrote: `docs/results/` or `site/data/`. Measured
-<!--n:summary.measured_at:-->2026-12-27T18:03:31Z<!--/n--> at commit `<!--n:summary.commit:-->105d37f<!--/n-->`.
+<!--n:summary.measured_at:-->2026-12-28T02:02:49Z<!--/n--> at commit `<!--n:summary.commit:-->46f1300<!--/n-->`.
 
 | ID | Status | Evidence |
 |---|---|---|
@@ -13,7 +13,7 @@ Every number here is filled in from a file a script wrote: `docs/results/` or `s
 | AC5 | 0 of 14 days | Starts when the page is public |
 | AC6 | **Pass** | `scored_hours_are_complete`, `scorecard_hours_match_scored_hours` and `every_operator_is_ranked_or_explained`. <!--n:summary.excluded:d-->31<!--/n--> operators are left out, each with a reason on the page. Fixed exclusions are in `dbt/seeds/excluded_operators.csv` |
 | AC7 | **Pass** | [finding.md](finding.md) and `site/data/finding.json` |
-| AC8 | Not run | Needs a Snowflake account. `make parity` writes `docs/parity.json` |
+| AC8 | **Pass** | Same marts on DuckDB and Snowflake, below |
 
 ## AC2: reruns
 
@@ -45,7 +45,7 @@ billion MW from PJM in October 2021. Those hours are flagged and not scored.
 | <!--n:reconciliation.rows.6.region:-->MIDW<!--/n--> | <!--n:reconciliation.rows.6.days:,-->2,917<!--/n--> | <!--n:reconciliation.rows.6.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.6.worst_day:-->2021-05-11<!--/n--> | <!--n:reconciliation.rows.6.worst_diff_pct:,.1f-->−979.6<!--/n-->% |
 | <!--n:reconciliation.rows.7.region:-->NE<!--/n--> | <!--n:reconciliation.rows.7.days:,-->2,915<!--/n--> | <!--n:reconciliation.rows.7.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.7.worst_day:-->2025-12-06<!--/n--> | <!--n:reconciliation.rows.7.worst_diff_pct:,.1f-->−0.5<!--/n-->% |
 | <!--n:reconciliation.rows.8.region:-->NW<!--/n--> | <!--n:reconciliation.rows.8.days:,-->2,917<!--/n--> | <!--n:reconciliation.rows.8.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.8.worst_day:-->2023-10-24<!--/n--> | <!--n:reconciliation.rows.8.worst_diff_pct:,.1f-->−14.5<!--/n-->% |
-| <!--n:reconciliation.rows.9.region:-->NY<!--/n--> | <!--n:reconciliation.rows.9.days:,-->2,916<!--/n--> | <!--n:reconciliation.rows.9.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.9.worst_day:-->2023-04-15<!--/n--> | <!--n:reconciliation.rows.9.worst_diff_pct:,.1f-->0.0<!--/n-->% |
+| <!--n:reconciliation.rows.9.region:-->NY<!--/n--> | <!--n:reconciliation.rows.9.days:,-->2,916<!--/n--> | <!--n:reconciliation.rows.9.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.9.worst_day:-->2019-01-30<!--/n--> | <!--n:reconciliation.rows.9.worst_diff_pct:,.1f-->0.0<!--/n-->% |
 | <!--n:reconciliation.rows.10.region:-->SE<!--/n--> | <!--n:reconciliation.rows.10.days:,-->2,917<!--/n--> | <!--n:reconciliation.rows.10.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.10.worst_day:-->2019-11-03<!--/n--> | <!--n:reconciliation.rows.10.worst_diff_pct:,.1f-->−78.0<!--/n-->% |
 | <!--n:reconciliation.rows.11.region:-->SW<!--/n--> | <!--n:reconciliation.rows.11.days:,-->2,917<!--/n--> | <!--n:reconciliation.rows.11.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.11.worst_day:-->2019-03-12<!--/n--> | <!--n:reconciliation.rows.11.worst_diff_pct:,.1f-->41.7<!--/n-->% |
 | <!--n:reconciliation.rows.12.region:-->TEN<!--/n--> | <!--n:reconciliation.rows.12.days:,-->2,904<!--/n--> | <!--n:reconciliation.rows.12.median_abs_diff_pct:.4f-->0.0000<!--/n-->% | <!--n:reconciliation.rows.12.worst_day:-->2021-08-20<!--/n--> | <!--n:reconciliation.rows.12.worst_diff_pct:,.1f-->−1,978.3<!--/n-->% |
@@ -60,3 +60,18 @@ From `docs/results/backfill.json`:
 - <!--n:backfill.months:d-->96<!--/n--> monthly pulls from the EIA API, at most three at once.
 - <!--n:backfill.tasks:d-->198<!--/n--> tasks, <!--n:backfill.failed:d-->0<!--/n--> failed, <!--n:backfill.retried:d-->0<!--/n--> needed a retry. No manual step.
 - Loaded <!--n:summary.raw_eia_rows:,-->9,398,698<!--/n--> EIA rows and <!--n:summary.raw_weather_rows:,-->12,584,220<!--/n--> temperature readings.
+
+## AC8: DuckDB against Snowflake
+
+`make parity`, run on 2026-12-28 on a Snowflake trial account with the smallest warehouse. It copies
+the same raw rows up, builds the whole dbt project on both sides, and compares every value to 6
+decimals. All models and tests also passed on Snowflake. From `docs/results/parity.json`:
+
+| Table | Rows, DuckDB | Rows, Snowflake | Values compared | Different | Largest difference |
+|---|---|---|---|---|---|
+| <!--n:parity.0.table:-->marts.operator_scorecard<!--/n--> | <!--n:parity.0.rows_duckdb:,-->112<!--/n--> | <!--n:parity.0.rows_snowflake:,-->112<!--/n--> | <!--n:parity.0.values_compared:,-->1,008<!--/n--> | <!--n:parity.0.values_different:d-->0<!--/n--> | <!--n:parity.0.largest_difference:.1g-->2e−16<!--/n--> |
+| <!--n:parity.1.table:-->marts.error_by_weather_band<!--/n--> | <!--n:parity.1.rows_duckdb:,-->270<!--/n--> | <!--n:parity.1.rows_snowflake:,-->270<!--/n--> | <!--n:parity.1.values_compared:,-->810<!--/n--> | <!--n:parity.1.values_different:d-->0<!--/n--> | <!--n:parity.1.largest_difference:.1g-->0<!--/n--> |
+| <!--n:parity.2.table:-->marts.reconciliation<!--/n--> | <!--n:parity.2.rows_duckdb:,-->40,809<!--/n--> | <!--n:parity.2.rows_snowflake:,-->40,809<!--/n--> | <!--n:parity.2.values_compared:,-->122,427<!--/n--> | <!--n:parity.2.values_different:d-->0<!--/n--> | <!--n:parity.2.largest_difference:.1g-->0<!--/n--> |
+
+The first run did not pass: 11 values in the weather table differed. The cause was in the model, and it
+was fixed there. See number 6 in [INCIDENTS.md](INCIDENTS.md).

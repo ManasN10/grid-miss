@@ -2,7 +2,7 @@
 
 Needs SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER and SNOWFLAKE_PRIVATE_KEY_PATH. Both
 sides start from the same raw rows, copied up as Parquet. Writes
-docs/parity.json and exits 1 if any value differs at 6 decimals.
+docs/results/parity.json and exits 1 if any value differs at 6 decimals.
 """
 
 import json
@@ -117,7 +117,9 @@ def main() -> None:
     dbt("build", "--full-refresh")
     cur.execute("use database GRIDMISS")
     result = compare(duck, cur)
-    (config.ROOT / "docs" / "parity.json").write_text(json.dumps(result, indent=1) + "\n")
+    (config.ROOT / "docs" / "results" / "parity.json").write_text(
+        json.dumps(result, indent=1) + "\n"
+    )
     print(json.dumps(result, indent=1))
     if any(r["keys_missing"] or r["values_different"] for r in result):
         sys.exit("parity: the marts differ")
