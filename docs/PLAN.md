@@ -18,7 +18,7 @@ owner. All times are UTC on 2026-12-27.
 - [ ] **M7 Publish**
   - [x] README and results filled in: `uv run python scripts/check_readme.py --write`
   - [x] `make release-check`
-  - [ ] Owner confirms the AI assistance note, then tag `v1.0.0`
+  - [x] Owner reviewed the work and confirmed the AI assistance note (2026-12-28). Tagged `v1.0.0`
   - [ ] Owner makes the repo public and turns on Pages
 
 Estimated building time was 45 to 60 minutes, plus a 1 to 2 hour backfill.
