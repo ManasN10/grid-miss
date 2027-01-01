@@ -10,7 +10,7 @@ Every number here is filled in from a file a script wrote: `docs/results/` or `s
 | AC2 | **Pass** | Five random dates, below |
 | AC3 | **Pass** | Compared with EIA's totals, below |
 | AC4 | **Pass** | Cold Airflow backfill, below |
-| AC5 | 0 of 14 days | Starts when the page is public |
+| AC5 | <!--n:refreshes.days_in_a_row:d-->3<!--/n--> of 14 days | <!--n:refreshes.first_day:-->2026-12-29<!--/n--> to <!--n:refreshes.last_day:-->2026-12-31<!--/n-->, from the deploy history: `uv run python -m scripts.refresh_streak` writes `docs/results/refreshes.json` |
 | AC6 | **Pass** | `scored_hours_are_complete`, `scorecard_hours_match_scored_hours` and `every_operator_is_ranked_or_explained`. <!--n:summary.excluded:d-->31<!--/n--> operators are left out, each with a reason on the page. Fixed exclusions are in `dbt/seeds/excluded_operators.csv` |
 | AC7 | **Pass** | [finding.md](finding.md) and `site/data/finding.json` |
 | AC8 | **Pass** | Same marts on DuckDB and Snowflake, below |

@@ -13,7 +13,8 @@ terms, extreme heat and cold did not clearly make forecasts worse. In megawatts,
 | **<!--n:summary.scored_hours:,-->3,620,013<!--/n-->** | operator-hours scored since January 2019, out of <!--n:summary.operator_hours:,-->3,743,813<!--/n--> collected |
 | **<!--n:finding.specs.error_over_median_demand.cdd.estimate:+.2f-->+0.09<!--/n--> points** | larger misses per degree above 65F, as a share of an operator's typical demand (95% interval <!--n:finding.specs.error_over_median_demand.cdd.lo:.2f-->0.06<!--/n--> to <!--n:finding.specs.error_over_median_demand.cdd.hi:.2f-->0.11<!--/n-->). As a share of demand at the time, there is no clear change: <!--n:finding.specs.main.cdd.estimate:.2f-->−0.03<!--/n--> (<!--n:finding.specs.main.cdd.lo:.2f-->−0.08<!--/n--> to <!--n:finding.specs.main.cdd.hi:.2f-->0.02<!--/n-->) |
 
-Numbers are from the snapshot in `site/data/`. The live page refreshes daily once the repo is public.
+Numbers are from the snapshot in `site/data/`. The [live page](https://manasn10.github.io/grid-miss/) refreshes
+every day.
 
 ```mermaid
 flowchart LR
@@ -66,7 +67,7 @@ More in [docs/INCIDENTS.md](docs/INCIDENTS.md).
 
 ## Still open
 
-- 14 days in a row of refreshes: 0 of 14. The count starts when the page is public.
+- 14 days in a row of refreshes on the public page: <!--n:refreshes.days_in_a_row:d-->3<!--/n--> of 14, from <!--n:refreshes.first_day:-->2026-12-29<!--/n--> to <!--n:refreshes.last_day:-->2026-12-31<!--/n-->.
 
 ## What could come next
 
